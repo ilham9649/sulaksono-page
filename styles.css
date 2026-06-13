@@ -35,6 +35,8 @@
   --accent-2: #9fe000;
   --accent-soft: rgba(204, 255, 51, 0.14);
   --accent-glow: rgba(204, 255, 51, 0.45);
+  --metric-text: #b6e84a;
+  --metric-bg: rgba(204, 255, 51, 0.1);
   --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.85);
   color-scheme: dark;
 }
@@ -54,6 +56,8 @@
   --accent-2: #6f9900;
   --accent-soft: rgba(76, 107, 0, 0.1);
   --accent-glow: rgba(76, 107, 0, 0.25);
+  --metric-text: #445c00;
+  --metric-bg: rgba(76, 107, 0, 0.09);
   --shadow: 0 30px 70px -34px rgba(20, 22, 30, 0.35);
   color-scheme: light;
 }
@@ -317,7 +321,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
 .lead { font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.55; color: var(--text-dim); font-weight: 400; }
 .lead strong { color: var(--text); font-weight: 600; }
-.lead mark { background: var(--accent-soft); color: var(--accent); padding: 0.05em 0.35em; border-radius: 5px; }
+.lead mark { background: var(--metric-bg); color: var(--metric-text); font-weight: 700; padding: 0.05em 0.35em; border-radius: 5px; }
 .about-cards { display: grid; gap: 0.85rem; }
 .about-card {
   border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 1rem 1.2rem;
@@ -350,7 +354,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .tl-body { padding-left: 1.4rem; }
 .tl-body h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; letter-spacing: -0.01em; }
 .tl-note { color: var(--text-dim); font-size: 0.9rem; margin: 0.3rem 0 0.7rem; }
-.tl-note strong { color: var(--accent); font-weight: 600; }
+.tl-note strong { color: var(--metric-text); font-weight: 700; }
 .tl-body ul { display: grid; gap: 0.5rem; margin-top: 0.6rem; }
 .tl-body li {
   position: relative; padding-left: 1.3rem; color: var(--text-dim); font-size: 0.96rem; line-height: 1.55;
@@ -359,7 +363,16 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   content: "▹"; position: absolute; left: 0; top: 0; color: var(--accent); font-family: var(--font-mono);
 }
 .tl-body li strong { color: var(--text); font-weight: 600; }
-.tl-body .metric { color: var(--accent); font-weight: 600; }
+.tl-body .metric {
+  color: var(--metric-text);
+  background: var(--metric-bg);
+  font-weight: 700;
+  padding: 0.04em 0.4em;
+  margin: 0 0.04em;
+  border-radius: 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
 
 /* ----------------------------- Skills ---------------------------------- */
 .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
