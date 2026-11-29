@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 # Prevent two deploys from racing on the same bucket/distribution
 concurrency:
@@ -27,8 +28,8 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: arn:aws:iam::481776999817:role/ci/github-sulaksono-page-deploy
+          role-session-name: ${{ github.event.repository.name }}-${{ github.run_id }}
           aws-region: ${{ secrets.AWS_REGION }}
 
       # HTML/CSS/JS change content under stable filenames -> never cache at the edge.
